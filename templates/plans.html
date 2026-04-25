@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Membership Plans</h2>
+    {% if current_membership %}
+        <p class="helper">Current plan: {{ current_membership.plan.name }}</p>
+    {% endif %}
+
+    <div class="grid">
+        {% for plan in plans %}
+            <div class="plan-card">
+                <h3>{{ plan.name }}</h3>
+                <p class="price">Rs {{ "%.2f"|format(plan.price) }}</p>
+                <form method="post">
+                    <input type="hidden" name="plan_id" value="{{ plan.id }}">
+                    <button type="submit">Assign Plan</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card hero hero-grid">
+    <div class="hero-copy">
+        <span class="eyebrow">Performance-led gym operations</span>
+        <h1>Run your gym like a premium fitness brand.</h1>
+        <p>Give members a polished digital experience with registrations, plans, class scheduling, trainer coordination, and visual performance tracking in one place.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('auth.register') }}">Join the Gym</a>
+            <a class="button secondary" href="{{ url_for('auth.login') }}">Open Dashboard</a>
+        </div>
+        <p class="helper">Default admin login: admin@gym.local / Admin123!</p>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-photo-card tall" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="hero-photo-stack">
+            <div class="hero-photo-card" style="background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="hero-photo-card accent-card">
+                <span>24/7 Tracking</span>
+                <strong>Memberships, classes, trainer workload, and growth insights.</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <article class="stat-chip">
+        <span>Member Experience</span>
+        <strong>Fast onboarding and login</strong>
+    </article>
+    <article class="stat-chip">
+        <span>Operations</span>
+        <strong>Structured class and trainer flows</strong>
+    </article>
+    <article class="stat-chip">
+        <span>Analytics</span>
+        <strong>Interactive charts for engagement</strong>
+    </article>
+</section>
+
+<section class="grid feature-grid">
+    <article class="card feature-card">
+        <span class="eyebrow">Membership Commerce</span>
+        <h3>Plans that feel sellable</h3>
+        <p>Show plan tiers with benefits, pricing clarity, and a cleaner upgrade path instead of plain forms.</p>
+    </article>
+    <article class="card feature-card">
+        <span class="eyebrow">Class Discovery</span>
+        <h3>Visual schedule browsing</h3>
+        <p>Make Yoga, Cardio, Strength, and Recovery sessions feel like bookable products with imagery and timings.</p>
+    </article>
+    <article class="card feature-card">
+        <span class="eyebrow">Trainer Management</span>
+        <h3>Track workload with context</h3>
+        <p>Trainer assignments and hours become easier to read when surfaced as polished cards and metrics.</p>
+    </article>
+</section>
+
+<section class="grid editorial-grid">
+    <article class="card editorial-card image-panel" style="background-image: linear-gradient(180deg, rgba(6, 19, 31, 0.12), rgba(6, 19, 31, 0.88)), url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80');">
+        <span class="eyebrow">Energy</span>
+        <h3>High-impact studio branding</h3>
+        <p>Professional websites use bold photography, clear positioning, and stronger visual hierarchy.</p>
+    </article>
+    <article class="card editorial-card">
+        <span class="eyebrow">What to add next</span>
+        <h3>Professional website upgrades</h3>
+        <ul class="item-list">
+            <li>Trainer profile cards with bios and specialties</li>
+            <li>Testimonials, before/after stories, and member highlights</li>
+            <li>Weekly schedule calendar view instead of plain list view</li>
+            <li>Attendance analytics, revenue summaries, and retention KPIs</li>
+            <li>Pricing comparison tables and FAQ blocks</li>
+        </ul>
+    </article>
+</section>
+{% endblock %}

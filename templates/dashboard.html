@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card dashboard-hero">
+    <div>
+        <span class="eyebrow">Member command center</span>
+        <h2>Welcome, {{ user.name }}</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Goal:</strong> {{ user.goal }}</p>
+        <p><strong>Experience:</strong> {{ user.experience }}</p>
+        <p>
+            <strong>Current Plan:</strong>
+            {% if active_membership %}
+                {{ active_membership.plan.name }} (Rs {{ "%.2f"|format(active_membership.plan.price) }})
+            {% else %}
+                No active plan assigned
+            {% endif %}
+        </p>
+    </div>
+    <div class="dashboard-highlight" style="background-image: linear-gradient(180deg, rgba(5, 18, 29, 0.1), rgba(5, 18, 29, 0.88)), url('https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=1200&q=80');">
+        <span>Performance Snapshot</span>
+        <strong>{{ registered_classes|length }} active class registrations</strong>
+        <p>{{ total_classes }} classes available across the gym ecosystem.</p>
+    </div>
+</section>
+
+<section class="stats-strip dashboard-stats">
+    <article class="stat-chip">
+        <span>Registered Classes</span>
+        <strong>{{ registered_classes|length }}</strong>
+    </article>
+    <article class="stat-chip">
+        <span>Available Classes</span>
+        <strong>{{ total_classes }}</strong>
+    </article>
+    <article class="stat-chip">
+        <span>Plans Available</span>
+        <strong>{{ total_plans }}</strong>
+    </article>
+    <article class="stat-chip">
+        <span>Trainer Network</span>
+        <strong>{{ total_trainers }}</strong>
+    </article>
+</section>
+
+<section class="grid analytics-grid">
+    <article class="card analytics-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Interactive Graph</span>
+                <h3>Class popularity across the gym</h3>
+            </div>
+        </div>
+        <canvas id="classPopularityChart" height="140"></canvas>
+    </article>
+    <article class="card analytics-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Engagement Mix</span>
+                <h3>Your ecosystem overview</h3>
+            </div>
+        </div>
+        <canvas id="engagementChart" height="140"></canvas>
+    </article>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Your Schedule</span>
+            <h3>Your Classes</h3>
+        </div>
+    </div>
+    {% if registered_classes %}
+        <ul class="item-list">
+            {% for gym_class in registered_classes %}
+                <li>{{ gym_class.name }} - {{ gym_class.schedule }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No class registrations yet.</p>
+    {% endif %}
+</section>
+
+<script>
+    const classLabels = {{ chart_labels | tojson }};
+    const classValues = {{ chart_values | tojson }};
+    const engagementLabels = {{ engagement_labels | tojson }};
+    const engagementValues = {{ engagement_values | tojson }};
+
+    new Chart(document.getElementById("classPopularityChart"), {
+        type: "bar",
+        data: {
+            labels: classLabels,
+            datasets: [{
+                label: "Registrations",
+                data: classValues,
+                borderRadius: 12,
+                backgroundColor: ["#38bdf8", "#4ade80", "#facc15", "#fb7185", "#a78bfa", "#22d3ee"]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "#c6d9e8" },
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: "#9bb4c8", precision: 0 },
+                    grid: { color: "rgba(255,255,255,0.08)" }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("engagementChart"), {
+        type: "doughnut",
+        data: {
+            labels: engagementLabels,
+            datasets: [{
+                data: engagementValues,
+                borderWidth: 0,
+                backgroundColor: ["#4ade80", "#38bdf8", "#f97316", "#a78bfa"]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        color: "#d9ebf7",
+                        padding: 18
+                    }
+                }
+            },
+            cutout: "68%"
+        }
+    });
+</script>
+{% endblock %}

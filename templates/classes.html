@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if session.get('is_admin') %}
+<section class="card form-card">
+    <h2>Create Class</h2>
+    <form method="post">
+        <input type="hidden" name="action" value="add">
+        <label>Class Name</label>
+        <input type="text" name="name" required>
+
+        <label>Schedule</label>
+        <input type="text" name="schedule" placeholder="Monday 7:00 AM" required>
+
+        <button type="submit">Add Class</button>
+    </form>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>Available Classes</h2>
+    {% if classes %}
+        <div class="grid">
+            {% for gym_class in classes %}
+                <div class="plan-card">
+                    <h3>{{ gym_class.name }}</h3>
+                    <p>{{ gym_class.schedule }}</p>
+                    <form method="post">
+                        <input type="hidden" name="action" value="register">
+                        <input type="hidden" name="class_id" value="{{ gym_class.id }}">
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No classes available yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
